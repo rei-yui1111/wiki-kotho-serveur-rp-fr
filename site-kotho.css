@@ -3,12 +3,14 @@
 }
 
 html {
-	scroll-behavior : smoot;
+	scroll-behavior : smooth;
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Gamarond:wght@400;600&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap');
 
 body {
 	margin: 0;
@@ -29,6 +31,16 @@ h1, h2, h3 {
   --text-main: #e6f1ef;
   --text-muted: #98b5b2;
   --accent: #5ad2c6;
+}
+
+[id]{
+  scroll-margin-top: 90px;
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 * {
@@ -482,7 +494,6 @@ body {
   }
 }
 
-/* Pied de page & crédits */
 .site-footer {
   position: relative;
   z-index: 2;
@@ -596,7 +607,7 @@ body {
   }
 
   .search-ghost-label {
-    display: none; /* Évite que le label chevauche le texte sur petit écran */
+    display: none;
   }
 
   .nav-right {
@@ -608,12 +619,12 @@ body {
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;
-    scrollbar-width: none; /* Firefox */
+    scrollbar-width: none;
     padding: 2px 4px 4px;
   }
 
   .nav-right::-webkit-scrollbar {
-    display: none; /* Chrome / Samsung Browser */
+    display: none;
   }
 
   .nav-right a {
@@ -633,7 +644,6 @@ body {
     padding: 0 !important;
   }
 
-  /* Décale le haut de la page pour compenser les 2 lignes de la topbar */
   .hero-image {
     padding-top: 96px;
   }
@@ -664,7 +674,6 @@ body {
   box-shadow: 0 0 10px rgba(90, 210, 198, 0.8);
 }
 
-/* Sous-titres décorés */
 .rule-heading {
   position: relative;
   display: flex;
@@ -820,4 +829,190 @@ body {
   left: 0;
   right: 0;
   z-index: 999;
+}
+
+.fandom-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 5rem 1.25rem 4rem;
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  min-height: 100vh;
+}
+
+.fandom-header {
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.fandom-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.fandom-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.fandom-infobox {
+  float: right;
+  width: 280px;
+  margin: 0 0 1.25rem 1.5rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.infobox-title {
+  background-color: var(--accent);
+  color: #060d10;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.6rem;
+  font-size: 1.05rem;
+}
+
+.infobox-image {
+  width: 100%;
+  display: block;
+  background-color: var(--bg-abyss);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.infobox-section {
+  background-color: rgba(90, 210, 198, 0.12);
+  color: var(--accent);
+  font-weight: 600;
+  text-align: center;
+  padding: 0.3rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.infobox-row {
+  display: flex;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid rgba(126, 232, 220, 0.08);
+}
+
+.infobox-row:last-child {
+  border-bottom: none;
+}
+
+.infobox-label {
+  width: 40%;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.infobox-value {
+  width: 60%;
+  color: var(--text-main);
+}
+
+.fandom-toc {
+  display: inline-block;
+  min-width: 240px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 0.75rem 1.25rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+.fandom-toc strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--accent);
+}
+
+.fandom-toc ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.fandom-toc a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.fandom-toc a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.fandom-page h2 {
+  font-size: 1.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.3rem;
+  margin-top: 1.8rem;
+  color: var(--text-main);
+}
+
+.fandom-page h3 {
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-top: 1.2rem;
+}
+
+.fandom-quote {
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 1rem;
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 720px) {
+  .fandom-infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 1.5rem 0;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+}
+
+.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wiki-table th,
+.wiki-table td {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(126, 232, 220, 0.15);
+  vertical-align: middle;
+}
+
+.wiki-table th {
+  background: var(--bg-elevated);
+  text-align: left;
+}
+
+.cell-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.cell-media img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
